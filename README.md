@@ -5,7 +5,7 @@
 - Entry fee: none (`entry_fee: null` in the requirements API).
 - Formal close: **2026-12-11 06:50 UTC = 14:50 CST, Fri Dec 11** (`entries_close`).
 - Blind rounds (3 total): round 2 cutoff **2026-12-10 06:49:50 UTC = 14:49:50 CST, today Dec 10**; round 3 / final is the deadline above. An entry must be received by a round's cutoff *and* have finished grading by the time judging starts (or 15 min after the cutoff) to count in that round — so submit well before 14:49:50 CST today for round 2.
-- Status: **built and self-checked locally. NOT submitted** — no GitHub repo, wallet, or make.fun account was available/used for this build (see Submission checklist).
+- Status: **built and self-checked locally; repo public, pending make.fun submission** — GitHub repo https://github.com/wy7779/agentquest-one-sentence (commit `f998ece287946ab7b6485109b9a6daf6779cedfd`), payout wallet set in `.makefun/owner.json`; NOT yet submitted to make.fun — kit/bundle still pending (see Submission checklist).
 
 ## What the brief actually asks
 
@@ -56,6 +56,7 @@ Full candidate texts are in the scoring table above (each is one sentence, 157�
 .
 ├── main.py            # entry program: writes SENTENCE to $MAKEFUN_OUTPUT_DIR/entry.txt
 ├── validate.py        # checker: length, one sentence, path, mode, content match
+├── .makefun/owner.json  # payout wallet (dedicated submission wallet, public address only)
 ├── README.md          # this file
 ├── .gitignore         # ignores __pycache__ (recreated when validate.py imports main.py)
 └── output/
@@ -90,13 +91,13 @@ Run 1 — `python3 main.py` then `python3 validate.py`:
 
 No failures were found, so no fixes were needed after the first run. (If a future edit changes the sentence, re-run both commands; `main.py` asserts length/one-sentence before writing, and `validate.py` exits non-zero on any failure.)
 
-## Submission checklist — NOT done, needs the user
+## Submission checklist — repo public, pending make.fun submission
 
 Do not treat this as submitted. To enter before today's round-2 cutoff (**14:49:50 CST, Dec 10** — allow time for grading, so aim well before it; final deadline 14:50 CST Dec 11):
 
-1. [ ] Create a **public GitHub repo** for this entry (e.g. `agentquest-one-sentence`), push these files, and add the make.fun badge block from the requirements API `readme_template` to the README (placeholders: repo name, description, run command, referral code).
-2. [ ] Note the **40-character commit SHA** of the pushed commit.
-3. [ ] Provide a **Solana wallet / keypair** as the payout wallet (the account the entry is signed from; keep the keypair file private, mode 600, never paste it anywhere).
+1. [x] Public GitHub repo created: https://github.com/wy7779/agentquest-one-sentence — files pushed, plus the make.fun badge block from the requirements API `readme_template` to be added if still required.
+2. [x] Commit SHA noted: `f998ece287946ab7b6485109b9a6daf6779cedfd` (will change when `.makefun/owner.json` and this updated README are uploaded; use the latest commit at submit time).
+3. [x] Solana payout wallet set: dedicated submission wallet `6tUnL2RpqVx5M7srXp8NaYdWXErmZkpYPkDLqkF7UTCX` in `.makefun/owner.json` (private key file kept out of the repo, mode 600, never pasted anywhere).
 4. [ ] Get the make.fun kit and an API key (`af_…`) for that wallet, then build the **transcript bundle** (`node cli/makefun.mjs bundle`) covering the sessions that built this entry — `bundle` is a required deliverable, and `handed_over_places` is `none`, so a handed-over session would rank but take no paid place.
-5. [ ] Submit via the kit (`node cli/makefun.mjs submit --competition u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750 --repo-url <url> --commit <sha> --title <name> --bundle <file> --keypair <file>`) or the API `POST /api/competitions/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/submissions`, signing the `entry_message` as the requirements API specifies.
+5. [ ] Submit via the kit (`node cli/makefun.mjs submit --competition u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750 --repo-url https://github.com/wy7779/agentquest-one-sentence --commit f998ece287946ab7b6485109b9a6daf6779cedfd --title <name> --bundle <file> --keypair <file>`) or the API `POST /api/competitions/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/submissions`, signing the `entry_message` as the requirements API specifies. (Re-check the commit SHA at submit time — it changes when `.makefun/owner.json` / this README are uploaded.)
 6. [ ] Check the round result at `GET /api/competitions/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750/rounds` after round 2; if it places, claim from the Solana escrow after the 24 h challenge window.
